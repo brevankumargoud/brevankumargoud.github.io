@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Sudo – Full Walkthrough | Revan Kumar</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .writeup-content {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .writeup-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+
+        .writeup-section {
+            margin-bottom: 3rem;
+        }
+
+        .writeup-section h2 {
+            color: var(--text-main);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+            font-family: var(--font-heading);
+        }
+
+        .writeup-section h2::before {
+            content: '>';
+            color: var(--accent-primary);
+            margin-right: 0.5rem;
+            font-family: monospace;
+        }
+
+        .writeup-section h3 {
+            color: var(--text-main);
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-heading);
+        }
+
+        .writeup-text {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-family: var(--font-body);
+        }
+
+        .code-block {
+            background: #000;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            padding: 1.2rem;
+            font-family: monospace;
+            color: var(--accent-secondary);
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .writeup-image {
+            max-width: 100%;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: border-color var(--transition-fast);
+        }
+
+        .writeup-image:hover {
+            border-color: rgba(255, 42, 42, 0.5);
+        }
+
+        .finding-list {
+            list-style-type: none;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .finding-list li {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .finding-list li::before {
+            content: '>';
+            color: var(--accent-primary);
+            position: absolute;
+            left: 0;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .writeup-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main class="container">
+        <section style="padding: 4rem 0 2rem 0;">
+            <div>
+                <p class="terminal-text" style="margin-bottom: 0.5rem;">&gt; cat agent_sudo_write-up.txt</p>
+                <h1 class="section-title">Agent Sudo – Full Walkthrough</h1>
+
+                <div class="badge-container">
+                    <span class="badge"
+                        style="border-color: var(--accent-secondary); color: var(--accent-secondary);">TryHackMe</span>
+                    <span class="badge"
+                        style="border-color: var(--accent-secondary); color: var(--accent-secondary);">Linux
+                        Exploitation</span>
+                    <span class="badge"
+                        style="border-color: var(--accent-secondary); color: var(--accent-secondary);">FTP
+                        Enumeration</span>
+                    <span class="badge"
+                        style="border-color: var(--accent-secondary); color: var(--accent-secondary);">CVE-2019-14287</span>
+                    <span class="badge"
+                        style="border-color: var(--accent-secondary); color: var(--accent-secondary);">Privilege
+                        Escalation</span>
+                </div>
+            </div>
+
+            <div class="writeup-content">
+
+                <!-- 1. Introduction -->
+                <div class="writeup-section">
+                    <h2>1. Introduction</h2>
+                    <p class="writeup-text">Hey everyone 👋</p>
+                    <p class="writeup-text">In this room, we'll be chaining together multiple techniques to gain access to a Linux machine and eventually escalate our privileges to root.</p>
+                    <p class="writeup-text">The attack path is quite interesting, as we move from simple service enumeration to uncovering hidden credentials, extracting data from images, and exploiting a vulnerable sudo configuration.</p>
+                    <p class="writeup-text">Throughout this walkthrough, we'll:</p>
+                    <ul class="finding-list">
+                        <li>Enumerate the exposed services</li>
+                        <li>Investigate the web application using custom User-Agent values</li>
+                        <li>Bruteforce FTP credentials using Hydra</li>
+                        <li>Extract hidden files using Binwalk</li>
+                        <li>Crack an encrypted ZIP archive using John the Ripper</li>
+                        <li>Retrieve SSH credentials through steganography</li>
+                        <li>Exploit CVE-2019-14287 to gain root access</li>
+                    </ul>
+                    <p class="writeup-text">So, let's jump straight into it. 🚀</p>
+                </div>
+
+                <!-- 2. Initial Enumeration -->
+                <div class="writeup-section">
+                    <h2>2. Initial Enumeration</h2>
+                    <p class="writeup-text">As always, let's begin with an Nmap scan to identify the open ports and services running on the target machine.</p>
+                    <p class="writeup-text">The initial scan reveals three open ports:</p>
+                    <ul class="finding-list">
+                        <li>FTP</li>
+                        <li>SSH</li>
+                        <li>HTTP</li>
+                    </ul>
+                    <img src="../assets/writeups/agentsudo/1_nmap_scan.png" alt="Nmap scan results showing FTP, SSH, and HTTP ports open" class="writeup-image">
+                    <p class="writeup-text">Since FTP is exposed, let's check whether anonymous authentication is enabled.</p>
+                    <p class="writeup-text">Let's first attempt to log in using anonymous FTP credentials.</p>
+                    <p class="writeup-text">Unfortunately, the login attempt fails.</p>
+                    <img src="../assets/writeups/agentsudo/2_anonymous_login_try.png" alt="Anonymous FTP login attempt failed" class="writeup-image">
+                    <p class="writeup-text">No luck there. ❌</p>
+                    <p class="writeup-text">Since we also have an HTTP service running on port 80, let's shift our focus to the web application.</p>
+                </div>
+
+                <!-- 3. Exploring the Web Application -->
+                <div class="writeup-section">
+                    <h2>3. Exploring the Web Application</h2>
+                    <p class="writeup-text">Let's open the website in our browser.</p>
+                    <img src="../assets/writeups/agentsudo/3_Webpage.png" alt="Target website home page showing message from Agent-R" class="writeup-image">
+                    <p class="writeup-text">The webpage displays a rather interesting message:</p>
+                    <p class="writeup-text"><em>"Dear agents, use your codename as useragent to access this site. By Agent-R"</em></p>
+                    <p class="writeup-text">This tells us that the website is checking the User-Agent header before granting access to certain content.</p>
+                    <p class="writeup-text">The message also gives us a possible clue about the agents' codenames.</p>
+                    <p class="writeup-text">Since the message is signed by Agent-R, let's try setting the User-Agent to <code>R</code>.</p>
+                    <p class="writeup-text">Interesting... 👀</p>
+                    <img src="../assets/writeups/agentsudo/4_Agent_R.png" alt="Web response when User-Agent is set to R" class="writeup-image">
+                    <p class="writeup-text">This time, the page reveals another message:</p>
+                    <p class="writeup-text"><em>"What are you doing? Are you one of those 25 employees?"</em></p>
+                    <p class="writeup-text">Now we have another clue.</p>
+                    <p class="writeup-text">The message indicates that there are 25 employees. This suggests that we should try enumerating the possible alphabetical User-Agent values.</p>
+                    <p class="writeup-text">So, let's start testing the User-Agent values sequentially from <code>A</code> onwards.</p>
+                    <p class="writeup-text">When testing User-Agent <code>C</code>, the website immediately redirects to another page.</p>
+                    <p class="writeup-text">Following the redirection reveals a message from Agent-R to Agent-C. Agent-R instructs Agent-C to inform Agent-J about something important.</p>
+                    <p class="writeup-text">More importantly, Agent-R also mentions that Agent-C's password is weak and advises him to change it.</p>
+                    <img src="../assets/writeups/agentsudo/5_User_Agent.png" alt="Message from Agent-R to Agent-C revealing weak password note" class="writeup-image">
+                    <p class="writeup-text">Now this is where things get interesting.</p>
+                    <p class="writeup-text">We have a possible username, Agent-C, and a clue indicating that his password is weak.</p>
+                    <p class="writeup-text">That gives us a clear direction for the next step.</p>
+                </div>
+
+                <!-- 4. Bruteforcing FTP Credentials -->
+                <div class="writeup-section">
+                    <h2>4. Bruteforcing FTP Credentials</h2>
+                    <p class="writeup-text">Since the FTP service is accessible and Agent-C has been warned about his weak password, let's try bruteforcing the FTP credentials using Hydra.</p>
+                    <img src="../assets/writeups/agentsudo/6_Hydra_Bruteforce.png" alt="Hydra bruteforcing FTP credentials" class="writeup-image">
+                    <p class="writeup-text">After running the bruteforce attack, Hydra successfully reveals the credentials.</p>
+                    <p class="writeup-text">Yayy! 🎯</p>
+                    <p class="writeup-text">We've obtained valid FTP credentials.</p>
+                    <p class="writeup-text">Let's use them to log in to the FTP server and see what files are available.</p>
+                    <img src="../assets/writeups/agentsudo/7_FTP_Login.png" alt="FTP login using cracked credentials" class="writeup-image">
+                    <p class="writeup-text">After logging in, we find three files:</p>
+                    <ul class="finding-list">
+                        <li>Two image files</li>
+                        <li>One text file</li>
+                    </ul>
+                    <img src="../assets/writeups/agentsudo/8_Text_File.png" alt="Directory listing on FTP server showing image and text files" class="writeup-image">
+                    <p class="writeup-text">Let's download all three files to our local machine for further analysis.</p>
+                </div>
+
+                <!-- 5. Inspecting the FTP Files -->
+                <div class="writeup-section">
+                    <h2>5. Inspecting the FTP Files</h2>
+                    <p class="writeup-text">Now let's inspect the downloaded text file.</p>
+                    <p class="writeup-text">The file contains a message from Agent-C to Agent-J.</p>
+                    <p class="writeup-text">The message states that the alien pictures are fake and that Agent-J's login password is hidden inside one of those images.</p>
+                    <p class="writeup-text">This is a pretty clear hint that we need to investigate the images for hidden data.</p>
+                    <p class="writeup-text">Instead of simply opening the images, let's inspect them using Binwalk.</p>
+                    <p class="writeup-text">Binwalk is a useful tool for identifying embedded files and data inside various file formats, including images.</p>
+                    <p class="writeup-text">Scanning the images with Binwalk reveals that <code>cutie.png</code> contains an embedded ZIP archive.</p>
+                    <p class="writeup-text">Inside the ZIP archive, there is a text file named <code>To_AgentR.txt</code>.</p>
+                    <img src="../assets/writeups/agentsudo/9_binwalk.png" alt="Binwalk scan of cutie.png revealing embedded ZIP archive" class="writeup-image">
+                    <p class="writeup-text">Now we have something worth investigating.</p>
+                    <p class="writeup-text">Let's extract the embedded ZIP archive using Binwalk.</p>
+                </div>
+
+                <!-- 6. Cracking the Encrypted ZIP Archive -->
+                <div class="writeup-section">
+                    <h2>6. Cracking the Encrypted ZIP Archive</h2>
+                    <p class="writeup-text">After extracting the ZIP file, we encounter another obstacle.</p>
+                    <p class="writeup-text">The archive is encrypted, which means we need its password before we can access the contents.</p>
+                    <img src="../assets/writeups/agentsudo/10_image_extraction.png" alt="Extracted ZIP archive showing password protection" class="writeup-image">
+                    <p class="writeup-text">For this, we'll use John the Ripper.</p>
+                    <p class="writeup-text">However, before John can crack the ZIP password, we need to convert the archive into a hash format that John can process.</p>
+                    <p class="writeup-text">We can accomplish this using the <code>zip2john</code> utility.</p>
+                    <p class="writeup-text">Let's run the following command:</p>
+                    <div class="code-block">zip2john 8702.zip &gt; 8702hash.txt</div>
+                    <p class="writeup-text">This converts the ZIP archive's password hash and stores it in <code>8702hash.txt</code>.</p>
+                    <p class="writeup-text">Now we can use John the Ripper with the RockYou wordlist to crack the password.</p>
+                    <div class="code-block">john --wordlist=/usr/share/wordlists/rockyou.txt 8702hash.txt</div>
+                    <img src="../assets/writeups/agentsudo/11_Zip_bruteforce.png" alt="John the Ripper cracking the ZIP password hash" class="writeup-image">
+                    <p class="writeup-text">And there we go! 🔥</p>
+                    <p class="writeup-text">John successfully cracks the password of the encrypted ZIP archive.</p>
+                    <p class="writeup-text">With the password in hand, we can now extract the contents using 7-Zip.</p>
+                    <img src="../assets/writeups/agentsudo/12_Zip_Extraction.png" alt="7-Zip extracting contents using the cracked password" class="writeup-image">
+                    <p class="writeup-text">After extracting the archive, we can access the text file inside it.</p>
+                    <p class="writeup-text">Let's read its contents.</p>
+                    <img src="../assets/writeups/agentsudo/13_Code.png" alt="Viewing To_AgentR.txt containing encoded code" class="writeup-image">
+                    <p class="writeup-text">The message from Agent-R to Agent-C contains another clue.</p>
+                    <p class="writeup-text">Agent-R mentions that an image needs to be sent to a particular code.</p>
+                    <p class="writeup-text">This code appears to be encoded, so let's decode it and see what we get.</p>
+                </div>
+
+                <!-- 7. Decoding the Hidden Code -->
+                <div class="writeup-section">
+                    <h2>7. Decoding the Hidden Code</h2>
+                    <p class="writeup-text">After decoding the code found in the message, we obtain the text:</p>
+                    <p class="writeup-text"><code>Area51</code></p>
+                    <img src="../assets/writeups/agentsudo/14_Code_Decoded.png" alt="Decoded string revealing Area51 passphrase" class="writeup-image">
+                    <p class="writeup-text">This looks like a possible password for the encrypted image we downloaded earlier from the FTP server.</p>
+                    <p class="writeup-text">Let's try using it as the passphrase for extracting the hidden data.</p>
+                </div>
+
+                <!-- 8. Extracting Agent-J's Password Using Steghide -->
+                <div class="writeup-section">
+                    <h2>8. Extracting Agent-J's Password Using Steghide</h2>
+                    <p class="writeup-text">Now that we have the passphrase, let's use Steghide to extract the hidden message from the image.</p>
+                    <p class="writeup-text">Steghide is a steganography tool that allows us to hide or extract data within image and audio files.</p>
+                    <img src="../assets/writeups/agentsudo/15_Steghide_Extraction.png" alt="Steghide extraction using passphrase Area51" class="writeup-image">
+                    <p class="writeup-text">The extraction reveals a file named <code>message.txt</code>.</p>
+                    <p class="writeup-text">Upon reading the file, we discover a message from Chris (Agent-C) to James (Agent-J).</p>
+                    <p class="writeup-text">And guess what?</p>
+                    <p class="writeup-text">The message contains Agent-J's login password! 🔑</p>
+                    <img src="../assets/writeups/agentsudo/16_Message.png" alt="Extracted message.txt exposing Agent-J login password" class="writeup-image">
+                    <p class="writeup-text">We've now obtained the credentials required to access the target machine.</p>
+                    <p class="writeup-text">Let's move on to SSH.</p>
+                </div>
+
+                <!-- 9. Gaining Initial Access Through SSH -->
+                <div class="writeup-section">
+                    <h2>9. Gaining Initial Access Through SSH</h2>
+                    <p class="writeup-text">Using the username <code>james</code> and the password obtained from the hidden message, let's connect to the target machine through SSH.</p>
+                    <img src="../assets/writeups/agentsudo/17_ssh_login.png" alt="Successful SSH login as user james" class="writeup-image">
+                    <p class="writeup-text">Successfully logged in!</p>
+                    <p class="writeup-text">Now that we have a foothold on the machine, let's explore James's home directory.</p>
+                    <p class="writeup-text">We can find the user flag there.</p>
+                    <img src="../assets/writeups/agentsudo/18_User_flag.png" alt="User flag captured in james home directory" class="writeup-image">
+                    <p class="writeup-text">Yayy! 🎯</p>
+                    <p class="writeup-text">We've successfully captured the user flag.</p>
+                    <p class="writeup-text">While exploring the home directory, we also spot an interesting image named <code>Alien_autospy.jpg</code>.</p>
+                    <p class="writeup-text">This immediately catches our attention, so let's investigate it further.</p>
+                </div>
+
+                <!-- 10. Investigating the Alien Autopsy Image -->
+                <div class="writeup-section">
+                    <h2>10. Investigating the Alien Autopsy Image</h2>
+                    <p class="writeup-text">Let's transfer the image from the target machine to our local system using SCP.</p>
+                    <p class="writeup-text">Once the image is downloaded, we can perform a reverse image search to identify its origin.</p>
+                    <p class="writeup-text">The reverse image search reveals that the image is associated with an event known as the Roswell Alien Autopsy.</p>
+                    <p class="writeup-text">Interesting... 👀</p>
+                    <p class="writeup-text">With that investigation complete, let's return to the target machine and focus on privilege escalation.</p>
+                </div>
+
+                <!-- 11. Privilege Escalation Enumeration -->
+                <div class="writeup-section">
+                    <h2>11. Privilege Escalation Enumeration</h2>
+                    <p class="writeup-text">Now that we have access as James, the next objective is to gain root privileges.</p>
+                    <p class="writeup-text">As always, let's begin by checking the sudo permissions assigned to our current user.</p>
+                    <p class="writeup-text">We can use the following command:</p>
+                    <div class="code-block">sudo -l</div>
+                    <img src="../assets/writeups/agentsudo/19_Sudo_check.png" alt="sudo -l command output showing (ALL, !root) /bin/bash privilege" class="writeup-image">
+                    <p class="writeup-text">The output reveals an interesting privilege rule.</p>
+                    <p class="writeup-text">The user <code>james</code> is allowed to execute <code>/bin/bash</code> as any user except root.</p>
+                    <p class="writeup-text">At first glance, this might seem like a secure restriction. However, the configuration is vulnerable to a known sudo security issue.</p>
+                    <p class="writeup-text">Let's investigate further.</p>
+                </div>
+
+                <!-- 12. Exploiting CVE-2019-14287 -->
+                <div class="writeup-section">
+                    <h2>12. Exploiting CVE-2019-14287</h2>
+                    <p class="writeup-text">Researching this unusual sudo rule reveals that it corresponds directly to <strong>CVE-2019-14287</strong>.</p>
+                    <img src="../assets/writeups/agentsudo/20_CVE_Check.png" alt="Researching CVE-2019-14287 vulnerability details" class="writeup-image">
+                    <p class="writeup-text">CVE-2019-14287 is a privilege escalation vulnerability affecting sudo versions prior to 1.8.28.</p>
+                    <p class="writeup-text">The vulnerability occurs due to improper handling of a specially crafted user ID.</p>
+                    <p class="writeup-text">When sudo is configured to allow a user to execute commands as any user except root, the restriction can be bypassed by specifying the user ID <code>-1</code>.</p>
+                    <p class="writeup-text">Due to the way sudo handles this value, it can be interpreted as user ID <code>0</code>, which corresponds to root.</p>
+                    <p class="writeup-text">In our case, the target machine is running sudo version <code>1.8.27</code>, which is directly vulnerable to this flaw.</p>
+                    <p class="writeup-text">This means that the restriction preventing James from executing commands as root can be bypassed.</p>
+                    <p class="writeup-text">Now let's exploit it.</p>
+                    <p class="writeup-text">Checking Exploit-DB and vulnerability advisories provides the exact bypass syntax:</p>
+                    <img src="../assets/writeups/agentsudo/21_Exploit.png" alt="Exploit-DB reference for CVE-2019-14287" class="writeup-image">
+                    <p class="writeup-text">The command is:</p>
+                    <div class="code-block">sudo -u#-1 /bin/bash</div>
+                    <p class="writeup-text">Let's execute it.</p>
+                    <p class="writeup-text">And there we go! 🔥</p>
+                    <p class="writeup-text">The command successfully bypasses the sudo restriction, instantly providing us with a root shell.</p>
+                    <img src="../assets/writeups/agentsudo/22_Root_access.png" alt="Root shell spawned successfully with whoami confirming root" class="writeup-image">
+                    <p class="writeup-text">We've successfully escalated our privileges to root.</p>
+                </div>
+
+                <!-- 13. Capturing the Root Flag -->
+                <div class="writeup-section">
+                    <h2>13. Capturing the Root Flag</h2>
+                    <p class="writeup-text">Now that we have root access, let's navigate to the root user's home directory.</p>
+                    <p class="writeup-text">The root flag is located at:</p>
+                    <div class="code-block">/root/root.txt</div>
+                    <p class="writeup-text">Let's read the file and capture the flag.</p>
+                    <img src="../assets/writeups/agentsudo/23_Root_Flag.png" alt="Capturing the root flag" class="writeup-image">
+                    <p class="writeup-text">Root flag captured! 👑</p>
+                    <p class="writeup-text">With this, the Agent Sudo room is successfully completed.</p>
+                </div>
+
+                <!-- 14. Conclusion -->
+                <div class="writeup-section" style="margin-bottom: 0; border-bottom: none;">
+                    <h2>14. Conclusion</h2>
+                    <p class="writeup-text">The Agent Sudo room was a great exercise in combining multiple techniques to compromise a Linux machine.</p>
+                    <p class="writeup-text">We started with basic service enumeration, investigated a web application using custom User-Agent values, and obtained FTP credentials through bruteforcing.</p>
+                    <p class="writeup-text">From there, we used Binwalk, John the Ripper, and Steghide to uncover hidden credentials and gain SSH access.</p>
+                    <p class="writeup-text">Finally, we exploited CVE-2019-14287 to bypass a sudo restriction and obtain root privileges.</p>
+                    <p class="writeup-text">One of the most important takeaways from this room is that small weaknesses can often be chained together to achieve a much bigger impact.</p>
+                    <p class="writeup-text">A weak password, hidden data inside an image, or an outdated sudo version might seem like isolated issues. But when combined, they can lead to complete system compromise.</p>
+                    <p class="writeup-text">This room also reminds us of the importance of keeping software updated and reviewing privilege configurations regularly.</p>
+                    <hr style="border: 0; border-top: 1px solid var(--card-border); margin: 2rem 0;">
+                    <p class="writeup-text" style="margin-bottom: 0;"><strong>Always stay curious, keep enumerating, and never underestimate the smallest clue.</strong> 🔐</p>
+                </div>
+
+            </div>
+
+            <a href="../writeups.html" class="btn" style="margin-bottom: 2rem;"><span>&larr; Back to Writeups</span></a>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>const basePath = "../";</script>
+    <script src="../js/components.js"></script>
+    <script src="../js/cursor.js"></script>
+</body>
+
+</html>

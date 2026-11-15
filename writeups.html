@@ -47,15 +47,33 @@
 
             <!-- Category Filters -->
             <div class="filter-container" role="tablist" aria-label="Write-up Categories">
-                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" tabindex="0">All Write-ups (6)</button>
-                <button class="filter-btn" data-filter="tryhackme" role="tab" aria-selected="false" tabindex="0">TryHackMe Rooms (3)</button>
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" tabindex="0">All Write-ups (7)</button>
+                <button class="filter-btn" data-filter="tryhackme" role="tab" aria-selected="false" tabindex="0">TryHackMe Rooms (4)</button>
                 <button class="filter-btn" data-filter="hackersdaddy" role="tab" aria-selected="false" tabindex="0">HackersDaddy Internship Labs (3)</button>
             </div>
 
             <!-- Writeups List -->
             <div id="writeups-list" style="display: flex; flex-direction: column;">
                 
-                <!-- 1. Mr. Robot (TryHackMe) -->
+                <!-- 1. Agent Sudo (TryHackMe) -->
+                <div class="writeup-card animate-on-scroll" data-category="tryhackme">
+                    <div>
+                        <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
+                            <h3 style="color: var(--text-main); font-size: 1.35rem;">Agent Sudo – Full Walkthrough</h3>
+                            <span class="badge" style="border-color: var(--accent-secondary); color: var(--accent-secondary);">TryHackMe</span>
+                            <span class="badge">Linux Exploitation</span>
+                        </div>
+                        <p style="color: var(--text-muted); max-width: 680px; line-height: 1.6;">
+                            User-Agent enumeration, Hydra FTP credential bruteforcing, Binwalk hidden archive extraction, John the Ripper hash cracking, Steghide steganography, and CVE-2019-14287 sudo privilege escalation.
+                        </p>
+                        <p style="font-family: monospace; color: var(--accent-secondary); font-size: 0.85rem; margin-top: 0.75rem;">
+                            CATEGORY: TRYHACKME ROOMS &bull; TECH: User-Agent Fuzzing, Hydra, Binwalk, Steghide, CVE-2019-14287
+                        </p>
+                    </div>
+                    <a href="./writeups/agentsudo.html" class="btn" style="white-space: nowrap;"><span>Read Full &rarr;</span></a>
+                </div>
+
+                <!-- 2. Mr. Robot (TryHackMe) -->
                 <div class="writeup-card animate-on-scroll" data-category="tryhackme">
                     <div>
                         <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
@@ -73,7 +91,7 @@
                     <a href="./writeups/mr_robot.html" class="btn" style="white-space: nowrap;"><span>Read Full &rarr;</span></a>
                 </div>
 
-                <!-- 2. RootMe (TryHackMe) -->
+                <!-- 3. RootMe (TryHackMe) -->
                 <div class="writeup-card animate-on-scroll" data-category="tryhackme">
                     <div>
                         <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
@@ -91,7 +109,7 @@
                     <a href="./writeups/rootme.html" class="btn" style="white-space: nowrap;"><span>Read Full &rarr;</span></a>
                 </div>
 
-                <!-- 3. Bounty Hunter (TryHackMe) -->
+                <!-- 4. Bounty Hunter (TryHackMe) -->
                 <div class="writeup-card animate-on-scroll" data-category="tryhackme">
                     <div>
                         <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
@@ -109,7 +127,7 @@
                     <a href="./writeups/bounty_hunter.html" class="btn" style="white-space: nowrap;"><span>Read Full &rarr;</span></a>
                 </div>
 
-                <!-- 4. Webmin 1.920 (HackersDaddy) -->
+                <!-- 5. Webmin 1.920 (HackersDaddy) -->
                 <div class="writeup-card animate-on-scroll" data-category="hackersdaddy">
                     <div>
                         <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
@@ -127,7 +145,7 @@
                     <a href="./writeups/webmin.html" class="btn" style="white-space: nowrap;"><span>Read Full &rarr;</span></a>
                 </div>
 
-                <!-- 5. Kingsman (HackersDaddy) -->
+                <!-- 6. Kingsman (HackersDaddy) -->
                 <div class="writeup-card animate-on-scroll" data-category="hackersdaddy">
                     <div>
                         <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
@@ -145,7 +163,7 @@
                     <a href="./writeups/kingsman.html" class="btn" style="white-space: nowrap;"><span>Read Full &rarr;</span></a>
                 </div>
 
-                <!-- 6. EternalBlue (HackersDaddy) -->
+                <!-- 7. EternalBlue (HackersDaddy) -->
                 <div class="writeup-card animate-on-scroll" data-category="hackersdaddy">
                     <div>
                         <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
