@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const observerOptions = {
         root: null,
         rootMargin: '0px 0px -30px 0px', // Trigger smoothly as item enters the viewport
-        threshold: 0.1 // 10% of element must be visible
+        threshold: 0 // Trigger reliably even for sections much taller than short/mobile viewports
     };
 
     const scrollObserver = new IntersectionObserver((entries) => {
