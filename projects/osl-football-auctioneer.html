@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OSL Football Auctioneer case study — live football auction management platform built for the Ongole Soccer League (FC RGUKT Ongole) with React, Vite, Node.js, Supabase, PostgreSQL RPC, and RLS.">
+    <title>OSL Football Auctioneer | Revan Kumar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3.5rem;
+            margin-bottom: 4rem;
+        }
+        .case-study-grid > div {
+            min-width: 0;
+        }
+        .case-study-grid code,
+        .case-study-grid a {
+            overflow-wrap: anywhere;
+        }
+        @media (max-width: 900px) {
+            .case-study-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+        .arch-diagram {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+        .arch-node {
+            background: #111111;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            padding: 1.25rem;
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+        .arch-node:hover {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.08);
+        }
+        .arch-node .node-tier {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--accent-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .arch-node h3 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+        }
+        .arch-node p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .feature-card {
+            background: #141414;
+            border: 1px solid var(--card-border);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.25rem;
+            transition: all var(--transition-fast);
+        }
+        .feature-card:hover {
+            border-color: rgba(255, 42, 42, 0.4);
+            transform: translateY(-2px);
+        }
+        .feature-card h3 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .stage-flow {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin: 1.25rem 0;
+            padding: 1.1rem 1.25rem;
+            background: #111111;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+        }
+        .stage-pill {
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: var(--text-main);
+            background: rgba(0, 255, 255, 0.06);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            padding: 0.35rem 0.7rem;
+            border-radius: 4px;
+        }
+        .stage-pill.final {
+            background: rgba(255, 42, 42, 0.08);
+            border-color: rgba(255, 42, 42, 0.4);
+            color: var(--accent-primary);
+        }
+        .stage-arrow {
+            color: var(--text-muted);
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0 2rem 0;
+        }
+        .metric-box {
+            background: #111111;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+            padding: 1.1rem 1.25rem;
+        }
+        .metric-box .metric-value {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin-bottom: 0.25rem;
+        }
+        .metric-box .metric-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+        .tech-pill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .tech-pill-card {
+            background: #111111;
+            border: 1px solid var(--card-border);
+            padding: 1rem;
+            border-radius: 4px;
+        }
+        .tech-pill-card .tech-category {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+        .tech-pill-card .tech-name {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            color: var(--accent-secondary);
+            font-weight: 600;
+        }
+        .sidebar-sticky {
+            position: sticky;
+            top: 120px;
+        }
+        @media (max-width: 900px) {
+            .sidebar-sticky {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <main class="container" style="padding-top: 100px;">
+        <section class="animate-on-scroll" style="padding: 3rem 0;">
+            <a href="../projects.html" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem;">&larr; Back to Projects</a>
+
+            <p class="terminal-text" style="margin-bottom: 0.5rem;">> cat portfolio/osl-football-auctioneer.md</p>
+            <h1 class="section-title" style="margin-bottom: 1.25rem;">OSL Football Auctioneer</h1>
+
+            <!-- Metadata Chips -->
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;">
+                <span class="badge" style="border-color: var(--accent-secondary); color: var(--accent-secondary);">Community &amp; Institutional Project</span>
+                <span class="badge" style="border-color: var(--accent-primary); color: var(--accent-primary);">Open Source &bull; Season 3</span>
+                <span class="badge">React</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">Vite</span>
+                <span class="badge">Node.js API</span>
+                <span class="badge">Supabase Auth</span>
+                <span class="badge">PostgreSQL</span>
+                <span class="badge">Supabase RPC</span>
+                <span class="badge">RLS</span>
+            </div>
+
+            <!-- Main Layout Grid -->
+            <div class="case-study-grid">
+
+                <!-- Main Content Column -->
+                <div>
+
+                    <!-- 1. Project Origin & Context -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.4rem;">1. Project Origin &amp; Context</h2>
+                        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;">
+                            <strong>OSL Football Auctioneer</strong> (titled <strong>OSL Auctioneer</strong> in the application) originated from a real operational requirement raised by seniors associated with the <strong>RGUKT Ongole Football Club</strong> for the <strong>Ongole Soccer League (OSL)</strong>.
+                        </p>
+                        <p style="color: var(--text-muted); line-height: 1.8;">
+                            Rather than running player bidding and team purse tracking through a manually coordinated process, the club needed a dedicated auction management platform that could enforce league rules, preserve accurate team purse balances in real time, keep an audit trail of every lot and bid, and operate reliably under live auction conditions during <strong>OSL Football Auction Season 3</strong>.
+                        </p>
+                    </div>
+
+                    <!-- 2. Problem & Operational Constraints -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.4rem;">2. Problem &amp; Auction Constraints</h2>
+                        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;">
+                            A live campus football auction introduces strict correctness and workflow constraints that informal tracking tools handle poorly:
+                        </p>
+                        <ul style="list-style: none; color: var(--text-muted); line-height: 1.8;">
+                            <li style="margin-bottom: 0.75rem;">
+                                <strong style="color: var(--text-main);">> Purse Solvency &amp; Spending Protection:</strong> Teams must never spend past their available balance or fail to reserve enough purse to satisfy minimum squad and pool requirements in later rounds.
+                            </li>
+                            <li style="margin-bottom: 0.75rem;">
+                                <strong style="color: var(--text-main);">> Zero-Drift Live State:</strong> Rapid bids, occasional undo corrections, sales, and unsold decisions must update the operator view, squad rosters, and purse ledger atomically without race conditions.
+                            </li>
+                            <li style="margin-bottom: 0.75rem;">
+                                <strong style="color: var(--text-main);">> Multi-Pool &amp; Unsold Lifecycle:</strong> Players move across Pool A, Pool B, and structured unsold clearance rounds while respecting pool-specific base prices and reserves.
+                            </li>
+                            <li style="margin-bottom: 0.75rem;">
+                                <strong style="color: var(--text-main);">> Session &amp; Snapshot Isolation:</strong> Preparing teams, logos, or rosters for a future session must never mutate active or historical auction records.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. Implemented Auction Capabilities -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1.25rem; font-size: 1.4rem;">3. Implemented Auction Capabilities</h2>
+
+                        <div class="feature-card">
+                            <h3><span style="color: var(--accent-secondary); font-family: monospace;">[01]</span> Dynamic Team, Logo &amp; Session Setup</h3>
+                            <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+                                The setup console (<code style="color: var(--text-main);">/setup</code>) supports dynamic team CRUD (add, edit, remove) with active-only name and short-code uniqueness, separate <strong>Team Logo</strong> and <strong>Captain Photo</strong> uploads, captain login provisioning, global initial purse configuration (default <code style="color: var(--text-main);">&#8377;1,00,000</code>), pool base prices and increments, squad composition constraints, and staged player rosters (<code style="color: var(--text-main);">staging_players</code>). Starting a session snapshots active franchises into immutable <code style="color: var(--text-main);">session_teams</code> rows and clones staged players with session-scoped UUIDs.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <h3><span style="color: var(--accent-secondary); font-family: monospace;">[02]</span> Live Bidding Room &amp; Operator Controls</h3>
+                            <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+                                The live room (<code style="color: var(--text-main);">/live</code>) drives random eligible lot draws, displays the active lot and highest-bidder team logo inside a unified bid card, and adapts its franchise control grid cleanly for 3, 4, 5, or 6+ teams. Operators can use quick-bid buttons (<strong>Pool A:</strong> <code style="color: var(--text-main);">+&#8377;500 / +&#8377;1,000</code>; <strong>Pool B:</strong> <code style="color: var(--text-main);">+&#8377;200 / +&#8377;500</code>), enter manual bids (any increment &ge; <code style="color: var(--text-main);">&#8377;1</code> above the current highest bid), trigger <strong>Undo Last Bid</strong>, settle lots with confirmation modals, stop a session early, or view the full-screen <strong>AUCTION COMPLETED</strong> summary. Transient toast popups are intentionally omitted on <code style="color: var(--text-main);">/live</code> to keep bidding distraction-free.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <h3><span style="color: var(--accent-secondary); font-family: monospace;">[03]</span> Purse Protection &amp; Phase-Aware Rule Enforcement</h3>
+                            <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+                                Every bid, undo, lot draw, sale, and unsold action runs inside transactional PostgreSQL <code style="color: var(--text-main);">SECURITY DEFINER</code> RPCs using row-level locking (<code style="color: var(--text-main);">FOR UPDATE</code>) and purse solvency checks. An 8-argument phase-aware reserve function (<code style="color: var(--text-main);">osl_calculate_combined_reserve</code>) enforces minimum squad size, Pool A / Pool B minimums, and optional <strong>Exact Pool A Allocation</strong>&mdash;locking required reserves during Pool A and dynamically releasing them as the auction progresses into Pool B and completion. Client-side <code style="color: var(--text-main);">purseProtection.ts</code> mirrors those calculations for immediate UI previews.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <h3><span style="color: var(--accent-secondary); font-family: monospace;">[04]</span> Pool-Based Workflow &amp; FIFO Unsold Clearance</h3>
+                            <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+                                Stage transitions enforce a clear sequence through dedicated pool rounds and unsold clearance rounds. Players marked unsold are assigned a sequential <code style="color: var(--text-main);">unsold_order</code> and re-drawn in chronological FIFO order inside their pool&rsquo;s clearance round (one re-entry clearance attempt per pool round, alongside a legacy <code style="color: var(--text-main);">unsold_final</code> fallback in the schema).
+                            </p>
+                            <div class="stage-flow" aria-label="Auction stage lifecycle">
+                                <span class="stage-pill">Pool A</span>
+                                <span class="stage-arrow">&rarr;</span>
+                                <span class="stage-pill">Pool A Unsold (FIFO)</span>
+                                <span class="stage-arrow">&rarr;</span>
+                                <span class="stage-pill">Pool B</span>
+                                <span class="stage-arrow">&rarr;</span>
+                                <span class="stage-pill">Pool B Unsold (FIFO)</span>
+                                <span class="stage-arrow">&rarr;</span>
+                                <span class="stage-pill final">Concluded</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-card">
+                            <h3><span style="color: var(--accent-secondary); font-family: monospace;">[05]</span> Teams, Squads &amp; Read-Only Captain Portal</h3>
+                            <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+                                The <code style="color: var(--text-main);">/teams</code> view presents live purse telemetry (start purse, total spent, remaining purse, squad size), captains, acquired players, and pre-auction retained player management (<code style="color: var(--text-main);">&#8377;0</code> purse impact). Authenticated captains access an isolated read-only <strong>Captain Portal</strong> (<code style="color: var(--text-main);">CaptainLayout</code>) scoped to their franchise, and clicking any player opens a dossier modal with full bid history.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <h3><span style="color: var(--accent-secondary); font-family: monospace;">[06]</span> History Ledger, Audit Trail &amp; Reset Guard</h3>
+                            <p style="color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;">
+                                Settled sold and unsold lots appear in a searchable, filterable ledger (<code style="color: var(--text-main);">/history</code>). Key lifecycle mutations append to an immutable <code style="color: var(--text-main);">public.audit_events</code> table guarded against normal updates or deletes. For starting a fresh auction day, admins can run an explicit <code style="color: var(--text-main);">RESET OSL</code> wipe that clears auction records and Storage photos while preserving administrator accounts.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Technical Architecture -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.4rem;">4. System Architecture</h2>
+                        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;">
+                            The platform separates the React single-page interface, a custom Node.js HTTP API layer, Supabase authentication and authorization boundaries, and database-authoritative PostgreSQL RPC execution:
+                        </p>
+
+                        <div class="arch-diagram">
+                            <div class="arch-node">
+                                <div class="node-tier">Tier 1: Frontend SPA</div>
+                                <h3>React 18, Vite 6 &amp; TS</h3>
+                                <p>Role-guarded routes, Auth/Auction/Toast contexts, Tailwind CSS, Motion transitions, and instant client purse previews.</p>
+                            </div>
+                            <div class="arch-node">
+                                <div class="node-tier">Tier 2: API Layer</div>
+                                <h3>Custom Node.js Router</h3>
+                                <p>Pure Node HTTP handlers (<code style="color: var(--text-main);">src/server/router.ts</code>) with Zod 4 validation, auth caching, and <code style="color: var(--text-main);">Server-Timing</code> headers.</p>
+                            </div>
+                            <div class="arch-node">
+                                <div class="node-tier">Tier 3: Auth &amp; RPC</div>
+                                <h3>Supabase Auth, RLS &amp; RPC</h3>
+                                <p>JWT verification, admin/captain registries, RLS policies, and <code style="color: var(--text-main);">SECURITY DEFINER</code> stored procedures.</p>
+                            </div>
+                            <div class="arch-node">
+                                <div class="node-tier">Tier 4: Data &amp; Media</div>
+                                <h3>PostgreSQL &amp; Storage</h3>
+                                <p>Sessions, <code style="color: var(--text-main);">session_teams</code> snapshots, lots, bids, purse ledger, immutable audits, and <code style="color: var(--text-main);">player-photos</code> bucket.</p>
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding: 1.25rem; background: rgba(0, 255, 255, 0.03); border-color: rgba(0, 255, 255, 0.2);">
+                            <p class="terminal-text" style="font-size: 0.85rem; margin-bottom: 0.5rem;">> Mutation Lifecycle Flow</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+                                Admin Action &rarr; Bearer JWT to <code style="color: var(--text-main);">/api/*</code> (Vite middleware / standalone Node / Vercel <code style="color: var(--text-main);">api/index.mjs</code>) &rarr; <code style="color: var(--text-main);">verifyUserAuth()</code> (20s bounded cache) &rarr; Authenticated Supabase client (preserving caller JWT) &rarr; Atomic PostgreSQL RPC (<code style="color: var(--text-main);">FOR UPDATE</code> lock + reserve &amp; solvency checks + audit log) &rarr; Single-round-trip authoritative delta back to React state.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5. Technology Stack -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.4rem;">5. Technology Stack</h2>
+                        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;">
+                            Technologies verified directly from the public repository:
+                        </p>
+
+                        <div class="tech-pill-grid">
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Frontend</div>
+                                <div class="tech-name">React 18 &amp; TypeScript</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Build Tooling</div>
+                                <div class="tech-name">Vite 6 &amp; Tailwind CSS</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Routing &amp; Motion</div>
+                                <div class="tech-name">React Router 6 &amp; Motion</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Backend API</div>
+                                <div class="tech-name">Node.js HTTP &amp; Zod 4</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Authentication</div>
+                                <div class="tech-name">Supabase Auth &amp; JWT</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Database &amp; Rules</div>
+                                <div class="tech-name">PostgreSQL, RPC &amp; RLS</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Media Storage</div>
+                                <div class="tech-name">Supabase Storage</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Deployment</div>
+                                <div class="tech-name">Vercel Serverless (esbuild)</div>
+                            </div>
+                            <div class="tech-pill-card">
+                                <div class="tech-category">Testing</div>
+                                <div class="tech-name">Node.js Test Runner</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Security & Data Integrity -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.4rem;">6. Security &amp; Data Integrity</h2>
+                        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1.25rem;">
+                            Because auction state directly governs team budgets and player allocations, authorization and integrity were enforced across both the API and database layers:
+                        </p>
+                        <ul style="list-style: none; color: var(--text-muted); line-height: 1.8;">
+                            <li style="margin-bottom: 0.9rem;">
+                                <strong style="color: var(--accent-secondary);">> Role-Separated Registries &amp; RLS:</strong> Administrator privileges are checked against <code style="color: var(--text-main);">public.app_admin_users</code> via <code style="color: var(--text-main);">is_auction_admin()</code>, while team captains are bound to their franchise inside <code style="color: var(--text-main);">public.app_captain_users</code> with zero direct client writes.
+                            </li>
+                            <li style="margin-bottom: 0.9rem;">
+                                <strong style="color: var(--accent-secondary);">> Hardened PostgreSQL RPCs:</strong> Critical RPCs run as <code style="color: var(--text-main);">SECURITY DEFINER</code> with fixed <code style="color: var(--text-main);">search_path = public, auth, pg_temp</code>, internal admin checks, and explicit <code style="color: var(--text-main);">REVOKE</code>/<code style="color: var(--text-main);">GRANT</code> permissions restricted to authenticated callers.
+                            </li>
+                            <li style="margin-bottom: 0.9rem;">
+                                <strong style="color: var(--accent-secondary);">> Split Privilege Supabase Clients:</strong> Backend code separates <code style="color: var(--text-main);">anon</code> and <code style="color: var(--text-main);">service_role</code> clients and keeps <code style="color: var(--text-main);">SUPABASE_SERVICE_ROLE_KEY</code> strictly server-side. Normal mutations execute with the caller&rsquo;s JWT so RLS and <code style="color: var(--text-main);">auth.uid()</code> auditing stay intact.
+                            </li>
+                            <li style="margin-bottom: 0.9rem;">
+                                <strong style="color: var(--accent-secondary);">> Upload &amp; Response Hardening:</strong> Backend logo and captain-photo routes validate file magic bytes (<code style="color: var(--text-main);">JPEG</code>, <code style="color: var(--text-main);">PNG</code>, <code style="color: var(--text-main);">WebP</code>, max 5 MB). Error handling sanitizes HTTP <code style="color: var(--text-main);">500</code> and database messages, and <code style="color: var(--text-main);">vercel.json</code> configures security headers including CSP, HSTS, <code style="color: var(--text-main);">X-Frame-Options: DENY</code>, and <code style="color: var(--text-main);">nosniff</code>.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 7. Testing, Performance & Live Season 3 Operation -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.4rem;">7. Testing, Performance &amp; Live Season 3 Operation</h2>
+                        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;">
+                            Before auction day, the platform went through iterative development, smoke testing, mock auction validation, and targeted performance engineering aimed at keeping live bid recording responsive.
+                        </p>
+
+                        <div class="metrics-strip">
+                            <div class="metric-box">
+                                <div class="metric-value">21/21</div>
+                                <div class="metric-label">Unit tests passing at the pre-live engineering milestone (since expanded in the public repo)</div>
+                            </div>
+                            <div class="metric-box">
+                                <div class="metric-value">27</div>
+                                <div class="metric-label">Incremental SQL migrations (<code style="color: var(--text-main);">001&ndash;027</code>), including composite performance indexes</div>
+                            </div>
+                            <div class="metric-box">
+                                <div class="metric-value">1-RT</div>
+                                <div class="metric-label">Single-round-trip lot mutations replacing multi-request state reloads</div>
+                            </div>
+                            <div class="metric-box">
+                                <div class="metric-value">Season 3</div>
+                                <div class="metric-label">Operated live for OSL Football Auction without noticeable lag</div>
+                            </div>
+                        </div>
+
+                        <ul style="list-style: none; color: var(--text-muted); line-height: 1.8;">
+                            <li style="margin-bottom: 0.75rem;">
+                                > <strong>Hydration &amp; Latency Reduction:</strong> Consolidated initial app hydration into <code style="color: var(--text-main);">GET /api/bootstrap</code>, gated <code style="color: var(--text-main);">AuctionProvider</code> on verified auth so <code style="color: var(--text-main);">/login</code> makes zero API calls, added a bounded 20-second server auth cache (never outliving JWT expiry), and instrumented endpoints with <code style="color: var(--text-main);">Server-Timing</code> headers and <code style="color: var(--text-main);">perfMonitor.ts</code>.
+                            </li>
+                            <li style="margin-bottom: 0.75rem;">
+                                > <strong>Database Indexing (<code style="color: var(--text-main);">022_performance_indexes.sql</code>):</strong> Added four non-destructive composite indexes across <code style="color: var(--text-main);">auction_lots</code>, <code style="color: var(--text-main);">team_squad_members</code>, and <code style="color: var(--text-main);">purse_ledger</code> to speed up active lot lookups, history queries, eligibility checks, squad counts, and purse balance aggregations.
+                            </li>
+                            <li style="margin-bottom: 0.75rem;">
+                                > <strong>Validation Before Go-Live:</strong> Ran development unit tests (recording the 21/21 milestone during the pre-live optimization and branding stage), smoke checks, and mock auction dry runs to verify purse math, reserve release, undo flows, and stage transitions. Subsequent public-release hardening expanded the Node.js unit and contract test suite in the repository to 66 tests across 10 files.
+                            </li>
+                            <li style="margin-bottom: 0.75rem;">
+                                > <strong>Live Season 3 Execution:</strong> Operated the platform directly during the actual <strong>OSL Football Auction Season 3</strong>, recording live bids and lot outcomes without noticeable lag.
+                            </li>
+                        </ul>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">
+                            Note: No application screenshots are embedded on this page yet because no OSL screenshots exist in the portfolio repository. No public live demo link is listed because the deployed platform is an authenticated admin and captain tool rather than an open sandbox.
+                        </p>
+                    </div>
+
+                    <!-- 8. Open-Source Direction & Adaptability -->
+                    <div style="margin-bottom: 2rem;">
+                        <h2 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.4rem;">8. Open-Source Direction &amp; Adaptability</h2>
+                        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;">
+                            The source code is published publicly under the <strong>MIT License</strong> (institutional logos and third-party assets are excluded) at <a href="https://github.com/brevankumargoud/OSL_Football_Auctioneer" target="_blank" rel="noopener noreferrer" style="color: var(--accent-secondary); text-decoration: underline;">github.com/brevankumargoud/OSL_Football_Auctioneer</a>.
+                        </p>
+                        <p style="color: var(--text-muted); line-height: 1.8;">
+                            Although built specifically around Ongole Soccer League rules, the underlying architecture&mdash;dynamic teams, session snapshots, pool-based lots, transactional purse ledgers, and audit trails&mdash;can be adapted for other sports league auctions, team formation drafts, or organized bidding workflows with relatively minor modifications to rules, increments, and item categories. It is documented honestly as an OSL-focused implementation that requires appropriate configuration and testing for other use cases, rather than a universally turnkey product.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Sidebar Metadata Column -->
+                <div>
+                    <div class="sidebar-sticky">
+
+                        <!-- Role Card -->
+                        <div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+                            <h3 style="color: var(--text-main); margin-bottom: 0.5rem; font-size: 1.1rem;">My Role &amp; Contribution</h3>
+                            <p style="color: var(--accent-secondary); font-family: monospace; font-size: 0.88rem; margin-bottom: 0.75rem; letter-spacing: 0.5px;">End-to-End Developer &amp; Live Operator</p>
+                            <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1rem;">
+                                Built the platform from the club&rsquo;s requirement through live Season 3 auction operation:
+                            </p>
+                            <div style="border-top: 1px solid var(--card-border); padding-top: 0.75rem;">
+                                <ul style="list-style: none; font-size: 0.85rem; color: var(--text-muted); line-height: 1.75;">
+                                    <li>&bull; End-to-end React, Vite &amp; Node.js API development</li>
+                                    <li>&bull; Auction workflows, pool rules &amp; purse protection</li>
+                                    <li>&bull; Supabase schema, migrations, RPCs &amp; RLS policies</li>
+                                    <li>&bull; Testing, performance tuning &amp; mock auction runs</li>
+                                    <li>&bull; Pre-live setup &amp; preparation for auction day</li>
+                                    <li>&bull; Operating the live Season 3 auction &amp; recording bids</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Context Card -->
+                        <div class="card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+                            <h3 style="color: var(--text-main); margin-bottom: 0.5rem; font-size: 1.1rem;">Origin &amp; License</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                                <strong>Ongole Soccer League (OSL)</strong><br>
+                                Requirement raised by seniors associated with RGUKT Ongole Football Club
+                            </p>
+                            <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; border-top: 1px solid var(--card-border); padding-top: 0.75rem;">
+                                Source License: <strong style="color: var(--text-main);">MIT License</strong><br>
+                                Third-party branding &amp; logos excluded.
+                            </p>
+                        </div>
+
+                        <!-- Repository Card -->
+                        <div class="card" style="padding: 1.5rem; background: rgba(255, 42, 42, 0.04); border-color: var(--accent-primary); margin-bottom: 1.5rem;">
+                            <h3 style="color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.1rem;">Open-Source Repository</h3>
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                <a href="https://github.com/brevankumargoud/OSL_Football_Auctioneer" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; justify-content: center; text-align: center;">
+                                    <span>View on GitHub &nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Back Navigation -->
+                        <div style="text-align: center;">
+                            <a href="../projects.html" class="btn" style="width: 100%; justify-content: center;">
+                                <span>&larr; Return to Projects</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>const basePath = "../";</script>
+    <script src="../js/components.js"></script>
+    <script src="../js/cursor.js"></script>
+    <script src="../js/animations.js"></script>
+</body>
+</html>
